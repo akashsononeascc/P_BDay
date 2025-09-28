@@ -1,0 +1,83 @@
+<%- contentFor('body') %>
+<div class="wall-container">
+    <div class="wall-header">
+        <h1>Wall of Love</h1>
+        <p>Messages from your loved ones</p>
+    </div>
+
+    <div class="messages-grid">
+        <% messages.forEach(message => { %>
+            <div class="message-card animate__animated animate__fadeIn <%= message.type === 'special' ? 'special-message' : '' %>">
+                <span class="message-type-badge"><%= message.type === 'special' ? '💝 Special' : message.type === 'family' ? '👨‍👩‍👧 Family' : message.type === 'friend' ? '🤝 Friend' : '👥 Group' %></span>
+                <% if (message.type === 'special') { %>
+                    <div class="message-content">
+                        <div class="message-details">
+                            <h3 class="message-sender"><%= message.sender %></h3>
+                            <p class="message-text"><%= message.message %></p>
+                            <p class="message-date"><%= new Date(message.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+                        </div>
+                        <img src="<%= message.image %>" alt="<%= message.sender %>'s message" class="message-image">
+                    </div>
+                <% } else { %>
+                    <img src="<%= message.image %>" alt="<%= message.sender %>'s message" class="message-image">
+                    <div class="message-content">
+                        <h3 class="message-sender"><%= message.sender %></h3>
+                        <p class="message-text"><%= message.message %></p>
+                        <p class="message-date"><%= new Date(message.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+                    </div>
+                <% } %>
+            </div>
+        <% }); %>
+    </div>
+
+    <!-- Add Message Form -->
+    <div class="add-message-section">
+        <h2>Add Your Message</h2>
+        <form action="/wall/message" method="POST" class="message-form">
+            <div class="form-group">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Your Message:</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message ❤️</button>
+        </form>
+    </div>
+</div>
+
+<%- contentFor('script') %>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Stagger animation for message cards
+    const cards = document.querySelectorAll('.message-card');
+    cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.2}s`;
+    });
+
+    // Form submission handling
+    const form = document.querySelector('.message-form');
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        try {
+            const response = await fetch('/wall/message', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: formData.get('name'),
+                    message: formData.get('message')
+                })
+            });
+            if (response.ok) {
+                window.location.reload();
+            }
+        } catch (error) {
+            console.error('Error submitting message:', error);
+        }
+    });
+});
+</script>

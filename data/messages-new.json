@@ -1,0 +1,52 @@
+{
+  "messages": [
+    {
+      "id": 1,
+      "sender": "Akash",
+      "message": "My dearest love, every day with you feels like a blessing. Your smile brightens my world and your love makes my life complete. This birthday marks another beautiful chapter in our story. I love you more than words can express! ❤️",
+      "image": "https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=600",
+      "type": "special",
+      "date": "2025-09-28"
+    },
+    {
+      "id": 2,
+      "sender": "Your Best Friend Priya",
+      "message": "Happy birthday to my crazy, beautiful friend! Remember all those late-night ice cream runs and endless phone calls? Here's to more adventures and memories! Love you loads! 🎉✨",
+      "image": "https://images.unsplash.com/photo-1522307837370-cc113a36b784?w=600",
+      "type": "friend",
+      "date": "2025-09-27"
+    },
+    {
+      "id": 3,
+      "sender": "Mom & Dad",
+      "message": "Our dearest daughter, watching you grow into this amazing woman has been life's greatest joy. Your kindness and strength inspire us every day. Have the most wonderful birthday! 🎂💝",
+      "image": "https://images.unsplash.com/photo-1581952976147-5a2d15560349?w=600",
+      "type": "family",
+      "date": "2025-09-27"
+    },
+    {
+      "id": 4,
+      "sender": "College Gang",
+      "message": "To the girl who made our college days unforgettable! Remember the midnight birthday surprise in the hostel? Those were the days! Happy birthday, you beautiful soul! 🌟🎈",
+      "image": "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600",
+      "type": "group",
+      "date": "2025-09-26"
+    },
+    {
+      "id": 5,
+      "sender": "Little Sister Riya",
+      "message": "To my amazing big sister - you're my inspiration, my confidante, and my personal stylist! Thanks for always having my back. Have the best birthday ever! 👗💕",
+      "image": "https://images.unsplash.com/photo-1515165562839-978bbcf18277?w=600",
+      "type": "family",
+      "date": "2025-09-26"
+    },
+    {
+      "id": 1759058194576,
+      "sender": "XYZ",
+      "message": "HAppy BirthdaY",
+      "image": "https://images.unsplash.com/photo-1522307837370-cc113a36b784?w=600",
+      "type": "friend",
+      "date": "2025-09-28"
+    }
+  ]
+}

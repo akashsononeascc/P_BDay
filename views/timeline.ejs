@@ -1,0 +1,129 @@
+<%- contentFor('body') %>
+<div class="timeline-container">
+    <div class="timeline-header">
+        <h1>Our Journey Together</h1>
+        <p>Every moment with you is magical ✨</p>
+    </div>
+
+    <div class="timeline">
+        <% events.forEach((event, index) => { %>
+            <div class="timeline-item <%= index % 2 === 0 ? 'left' : 'right' %> animate__animated animate__fadeIn">
+                <div class="timeline-content">
+                    <div class="timeline-date">
+                        <%= new Date(event.date).toLocaleDateString('en-US', { 
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        }) %>
+                    </div>
+                    <div class="timeline-card">
+                        <% if (event.image) { %>
+                            <div class="timeline-image">
+                                <img src="<%= event.image %>" alt="<%= event.title %>" loading="lazy">
+                            </div>
+                        <% } %>
+                        <div class="timeline-text">
+                            <h3><%= event.title %></h3>
+                            <p><%= event.description %></p>
+                        </div>
+                        <% if (event.special) { %>
+                            <div class="timeline-special">
+                                <span class="special-tag">✨ Special Moment</span>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        <% }); %>
+    </div>
+
+    <!-- Add Memory Form -->
+    <div class="add-memory-section">
+        <h2>Add a Memory</h2>
+        <form action="/timeline/memory" method="POST" class="memory-form" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description:</label>
+                <textarea id="description" name="description" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="image">Image:</label>
+                <input type="file" id="image" name="image" accept="image/*">
+            </div>
+            <div class="form-group checkbox">
+                <input type="checkbox" id="special" name="special">
+                <label for="special">Mark as Special Moment</label>
+            </div>
+            <button type="submit" class="submit-btn">Add Memory 💝</button>
+        </form>
+    </div>
+</div>
+
+<%- contentFor('script') %>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Intersection Observer for animation
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    // Observe timeline items
+    document.querySelectorAll('.timeline-item').forEach(item => {
+        observer.observe(item);
+    });
+
+    // Form handling
+    const form = document.querySelector('.memory-form');
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        
+        try {
+            const response = await fetch('/timeline/memory', {
+                method: 'POST',
+                body: formData
+            });
+            
+            if (response.ok) {
+                window.location.reload();
+            }
+        } catch (error) {
+            console.error('Error adding memory:', error);
+        }
+    });
+
+    // Image preview
+    const imageInput = document.getElementById('image');
+    imageInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const preview = document.createElement('img');
+                preview.src = e.target.result;
+                preview.classList.add('image-preview');
+                const previewContainer = imageInput.parentElement;
+                const oldPreview = previewContainer.querySelector('.image-preview');
+                if (oldPreview) {
+                    previewContainer.removeChild(oldPreview);
+                }
+                previewContainer.appendChild(preview);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+});
+</script>

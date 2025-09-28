@@ -1,0 +1,57 @@
+<%- contentFor('body') %>
+<div class="treasure-hunt-container">
+    <h1>Birthday Treasure Hunt</h1>
+    <p>Scan these QR codes to find special messages and surprises!</p>
+
+    <div class="qr-grid">
+        <!-- QR codes will be dynamically generated -->
+    </div>
+
+    <div class="treasure-modal hidden">
+        <div class="modal-content">
+            <h3>You Found a Treasure! 🎉</h3>
+            <p class="treasure-message"></p>
+            <button class="close-modal">Continue Hunt ❤️</button>
+        </div>
+    </div>
+</div>
+
+<%- contentFor('script') %>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const treasureHunt = [
+        {
+            message: "You make every day special! 💖",
+            hint: "Look where we first met..."
+        },
+        {
+            message: "Our love story is my favorite! 💑",
+            hint: "Check our favorite coffee spot..."
+        },
+        {
+            message: "You're the best thing that's ever happened to me! 🌟",
+            hint: "Visit the park where we had our first date..."
+        },
+        {
+            message: "Happy Birthday my love! Here's to many more adventures together! 🎉",
+            hint: "Final surprise at home..."
+        }
+    ];
+
+    // Fetch QR codes from the server
+    fetch('/api/qrcodes')
+        .then(response => response.json())
+        .then(qrCodes => {
+            const grid = document.querySelector('.qr-grid');
+            qrCodes.forEach((qrCode, index) => {
+                const container = document.createElement('div');
+                container.className = 'qr-container';
+                container.innerHTML = `
+                    <img src="${qrCode}" alt="QR Code ${index + 1}">
+                    <p class="hint">${treasureHunt[index].hint}</p>
+                `;
+                grid.appendChild(container);
+            });
+        });
+});
+</script>

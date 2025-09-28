@@ -1,0 +1,61 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "date": "2023-01-15",
+      "title": "The Day We Met",
+      "description": "The most beautiful coincidence that changed our lives forever. Your smile lit up the whole room.",
+      "image": "/assets/images/first-meet.jpg",
+      "special": true
+    },
+    {
+      "id": 2,
+      "date": "2023-02-14",
+      "title": "First Valentine's Day",
+      "description": "Our magical first Valentine's Day together. The candlelight dinner and walk under the stars.",
+      "image": "/assets/images/valentine.jpg",
+      "special": true
+    },
+    {
+      "id": 3,
+      "date": "2023-04-10",
+      "title": "Weekend Getaway",
+      "description": "Our spontaneous road trip that led to countless laughs and beautiful memories.",
+      "image": "/assets/images/trip.jpg",
+      "special": false
+    },
+    {
+      "id": 4,
+      "date": "2023-06-20",
+      "title": "Cooking Adventure",
+      "description": "When we tried to make pizza and ended up ordering takeout. Still the best evening ever!",
+      "image": "/assets/images/cooking.jpg",
+      "special": false
+    },
+    {
+      "id": 5,
+      "date": "2023-08-15",
+      "title": "Beach Day",
+      "description": "Building sandcastles, watching the sunset, and making promises for the future.",
+      "image": "/assets/images/beach.jpg",
+      "special": true
+    },
+    {
+      "id": 6,
+      "date": "2023-12-25",
+      "title": "First Christmas Together",
+      "description": "Exchanging gifts, decorating the tree, and creating our own holiday traditions.",
+      "image": "/assets/images/christmas.jpg",
+      "special": true
+    }
+  ]
+}s": [
+    {
+      "id": 1,
+      "date": "2023-01-01",
+      "title": "First Memory",
+      "description": "Our first special moment together",
+      "image": "/assets/images/memory1.jpg"
+    }
+  ]
+}

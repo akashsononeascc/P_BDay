@@ -1,0 +1,90 @@
+<%- contentFor('body') %>
+<section class="hero">
+    <div class="hero-content animate__animated animate__fadeIn">
+        <div class="hero-background"></div>
+        <div class="text-overlay">
+            <div class="celebration-text">Celebrating</div>
+            <h1 class="static-title">
+                <div style="text-align: left;">Happy Birthday!</div>
+                <div style="text-align: left;">My</div>
+                <div style="text-align: left;">Love 💝</div>
+            </h1>
+            <p class="subtitle">May your day be as special as you are! 🎂</p>
+        </div>
+        <div class="countdown-timer">
+            <div class="countdown-item">
+                <span class="days">00</span>
+                <span class="label">Days</span>
+            </div>
+            <div class="countdown-item">
+                <span class="hours">00</span>
+                <span class="label">Hours</span>
+            </div>
+            <div class="countdown-item">
+                <span class="minutes">00</span>
+                <span class="label">Minutes</span>
+            </div>
+            <div class="countdown-item">
+                <span class="seconds">00</span>
+                <span class="label">Seconds</span>
+            </div>
+        </div>
+
+    </div>
+    
+    <div class="music-player">
+        <audio id="bgMusic" loop>
+            <source src="/assets/audio/birthday-song.mp3" type="audio/mp3">
+        </audio>
+        <button id="musicToggle" class="music-toggle">
+            🎵 Play Music
+        </button>
+    </div>
+</section>
+
+<section class="quick-links">
+    <div class="link-card animate__animated animate__fadeInUp">
+        <h3>💌 Messages</h3>
+        <p>Special messages from loved ones</p>
+        <a href="/wall" class="button">Read Messages</a>
+    </div>
+
+    <div class="link-card animate__animated animate__fadeInUp">
+        <h3>📸 Gallery</h3>
+        <p>Our precious memories</p>
+        <a href="/gallery" class="button">View Photos</a>
+    </div>
+
+    <div class="link-card animate__animated animate__fadeInUp">
+        <h3>🎮 Fun Zone</h3>
+        <p>Games and surprises</p>
+        <a href="/fun" class="button">Play Now</a>
+    </div>
+
+    <div class="link-card animate__animated animate__fadeInUp">
+        <h3>✨ Timeline</h3>
+        <p>Our journey together</p>
+        <a href="/timeline" class="button">Explore</a>
+    </div>
+</section>
+
+<%- contentFor('script') %>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const music = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    
+    musicToggle.addEventListener('click', () => {
+        if (music.paused) {
+            music.play();
+            musicToggle.textContent = '🔇 Mute Music';
+        } else {
+            music.pause();
+            musicToggle.textContent = '🎵 Play Music';
+        }
+    });
+
+
+});
+</script>

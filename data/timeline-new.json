@@ -1,0 +1,44 @@
+{
+  "timeline": [
+    {
+      "id": 1,
+      "date": "2023-01-15",
+      "title": "Our First Coffee Date",
+      "description": "That magical evening at Starbucks when time stood still. Your laugh made my heart skip a beat 💖",
+      "image": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800",
+      "location": "Starbucks, City Center"
+    },
+    {
+      "id": 2,
+      "date": "2023-02-14",
+      "title": "First Valentine's Together",
+      "description": "Candlelight dinner, roses, and your beautiful smile. I knew then that you were the one ✨",
+      "image": "https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=800",
+      "location": "La Belle Vie Restaurant"
+    },
+    {
+      "id": 3,
+      "date": "2023-04-10",
+      "title": "Beach Getaway",
+      "description": "Our spontaneous trip to the beach. Dancing in the waves and watching the sunset together 🌅",
+      "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
+      "location": "Paradise Beach"
+    },
+    {
+      "id": 4,
+      "date": "2023-06-20",
+      "title": "Cooking Adventure",
+      "description": "Attempting to make pasta from scratch. The kitchen was a mess, but our hearts were full 🍝",
+      "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800",
+      "location": "Our First Apartment"
+    },
+    {
+      "id": 5,
+      "date": "2023-08-15",
+      "title": "Midnight Adventure",
+      "description": "Stargazing on the rooftop. You pointed at the stars, but I was lost in your eyes ⭐",
+      "image": "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800",
+      "location": "Skyview Terrace"
+    }
+  ]
+}

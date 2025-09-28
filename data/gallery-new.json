@@ -1,0 +1,72 @@
+{
+  "gallery": {
+    "photos": [
+      {
+        "id": 1,
+        "title": "Coffee Shop First Meeting",
+        "description": "Where it all began - that shy smile across the table ☕",
+        "image": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800",
+        "date": "2023-01-15",
+        "location": "Starbucks Downtown"
+      },
+      {
+        "id": 2,
+        "title": "Valentine's Day Surprise",
+        "description": "The most romantic evening filled with love and candlelight 🕯️",
+        "image": "https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=800",
+        "date": "2023-02-14",
+        "location": "La Belle Vie"
+      },
+      {
+        "id": 3,
+        "title": "Beach Sunset Walk",
+        "description": "Dancing by the waves as the sun painted the sky 🌅",
+        "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
+        "date": "2023-04-10",
+        "location": "Paradise Beach"
+      },
+      {
+        "id": 4,
+        "title": "Cooking Together",
+        "description": "Our first attempt at making pasta - more flour on us than in the dish! 🍝",
+        "image": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800",
+        "date": "2023-06-20",
+        "location": "Our Kitchen"
+      },
+      {
+        "id": 5,
+        "title": "Stargazing Night",
+        "description": "Under the stars, making wishes and dreams together ⭐",
+        "image": "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800",
+        "date": "2023-08-15",
+        "location": "Skyview Point"
+      }
+    ],
+    "videos": [
+      {
+        "id": 1,
+        "title": "Dancing in the Rain",
+        "description": "Spontaneous dance when it started raining during our picnic 💃",
+        "thumbnail": "https://images.unsplash.com/photo-1519810755548-39cd217da494?w=800",
+        "videoUrl": "https://example.com/sample-video1.mp4",
+        "date": "2023-07-10"
+      },
+      {
+        "id": 2,
+        "title": "Birthday Surprise 2024",
+        "description": "Your reaction to last year's surprise party 🎂",
+        "thumbnail": "https://images.unsplash.com/photo-1464347744102-11db6282f854?w=800",
+        "videoUrl": "https://example.com/sample-video2.mp4",
+        "date": "2024-09-28"
+      },
+      {
+        "id": 3,
+        "title": "Holiday Memories",
+        "description": "Highlights from our weekend getaway 🌄",
+        "thumbnail": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800",
+        "videoUrl": "https://example.com/sample-video3.mp4",
+        "date": "2024-04-15"
+      }
+    ]
+  }
+}

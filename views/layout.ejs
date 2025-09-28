@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>Happy Birthday! 🎂</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/wall.css">
+    <link rel="stylesheet" href="/css/media.css">
+    <link rel="stylesheet" href="/css/timeline.css">
+    <link rel="stylesheet" href="/css/fun.css">
+    <link rel="stylesheet" href="/css/countdown.css">
+    <link rel="stylesheet" href="/css/hearts.css">
+    <link rel="stylesheet" href="/css/decoder.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="/js/wheel-animations.js" defer></script>
+</head>
+<body>
+    <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/wall">Wall of Love</a>
+        <a href="/media">Messages</a>
+        <a href="/timeline">Timeline</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/fun">Fun Zone</a>
+        <a href="/guest">Guestbook</a>
+    </nav>
+
+    <div class="content">
+        <%- body %>
+    </div>
+
+    <footer>
+        <p>Made with ❤️</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/countdown.js"></script>
+    <%- script %>
+</body>
+</html>

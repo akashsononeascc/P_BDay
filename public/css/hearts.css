@@ -1,0 +1,129 @@
+/* Hearts Game Styles */
+.hearts-section {
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(255, 192, 203, 0.2), rgba(255, 105, 180, 0.2));
+    border-radius: 15px;
+    margin: 2rem 0;
+}
+
+.hearts-game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.hearts-source,
+.hearts-target {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.draggable-heart {
+    font-size: 2.5rem;
+    cursor: grab;
+    transition: transform 0.2s ease;
+    user-select: none;
+    animation: float 3s ease-in-out infinite;
+}
+
+.draggable-heart:hover {
+    transform: scale(1.1);
+}
+
+.draggable-heart:active {
+    cursor: grabbing;
+    transform: scale(0.95);
+}
+
+.heart-slot {
+    width: 60px;
+    height: 60px;
+    border: 2px dashed var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.heart-slot.drag-over {
+    border-style: solid;
+    background: rgba(255, 105, 180, 0.1);
+    transform: scale(1.1);
+}
+
+.heart-slot[data-filled="true"] {
+    border-style: solid;
+    background: rgba(255, 105, 180, 0.2);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.hearts-message {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.hearts-message.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reset-hearts-btn {
+    margin-top: 1rem;
+    padding: 0.8rem 2rem;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+}
+
+.reset-hearts-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(255, 105, 180, 0);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hearts-source,
+    .hearts-target {
+        gap: 1rem;
+    }
+
+    .draggable-heart {
+        font-size: 2rem;
+    }
+
+    .heart-slot {
+        width: 50px;
+        height: 50px;
+    }
+}

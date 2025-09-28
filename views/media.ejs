@@ -1,0 +1,152 @@
+<%- contentFor('body') %>
+<div class="media-container">
+    <div class="media-header">
+        <h1>Our Special Moments</h1>
+        <div class="media-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="photos">Photos</button>
+            <button class="filter-btn" data-filter="videos">Videos</button>
+        </div>
+    </div>
+
+    <div class="media-grid">
+        <!-- Example items - Replace src attributes with your actual media files -->
+        <div class="media-item photo animate__animated animate__fadeIn">
+            <div class="media-wrapper">
+                <img src="/assets/images/placeholder.jpg" alt="Special moment" loading="lazy">
+                <div class="media-overlay">
+                    <h3>First Date</h3>
+                    <p>A beautiful beginning ❤️</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="media-item video animate__animated animate__fadeIn">
+            <div class="media-wrapper">
+                <video poster="/assets/images/video-thumbnail.jpg">
+                    <source src="/assets/videos/special-moment.mp4" type="video/mp4">
+                </video>
+                <div class="media-overlay">
+                    <h3>Our Dance</h3>
+                    <p>Dancing under the stars 💃</p>
+                    <button class="play-btn">▶️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add more media items here -->
+    </div>
+
+    <!-- Lightbox for viewing media -->
+    <div class="lightbox" id="mediaLightbox">
+        <button class="close-btn">&times;</button>
+        <div class="lightbox-content">
+            <button class="nav-btn prev-btn">❮</button>
+            <div class="lightbox-media"></div>
+            <button class="nav-btn next-btn">❯</button>
+        </div>
+        <div class="lightbox-caption"></div>
+    </div>
+</div>
+
+<%- contentFor('script') %>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const mediaGrid = document.querySelector('.media-grid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const lightbox = document.getElementById('mediaLightbox');
+    const lightboxContent = lightbox.querySelector('.lightbox-media');
+    const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+    const closeBtn = lightbox.querySelector('.close-btn');
+    const prevBtn = lightbox.querySelector('.prev-btn');
+    const nextBtn = lightbox.querySelector('.next-btn');
+    let currentIndex = 0;
+    let mediaItems = [];
+
+    // Filter functionality
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+            
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            document.querySelectorAll('.media-item').forEach(item => {
+                if (filter === 'all' || item.classList.contains(filter)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Lightbox functionality
+    function openLightbox(item, index) {
+        currentIndex = index;
+        const isVideo = item.classList.contains('video');
+        const mediaElement = item.querySelector(isVideo ? 'video' : 'img');
+        const caption = item.querySelector('.media-overlay');
+
+        lightboxContent.innerHTML = '';
+        if (isVideo) {
+            const video = document.createElement('video');
+            video.src = mediaElement.querySelector('source').src;
+            video.controls = true;
+            lightboxContent.appendChild(video);
+        } else {
+            const img = document.createElement('img');
+            img.src = mediaElement.src;
+            lightboxContent.appendChild(img);
+        }
+
+        lightboxCaption.innerHTML = caption.innerHTML;
+        lightbox.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        lightbox.style.display = 'none';
+        document.body.style.overflow = 'auto';
+        const video = lightboxContent.querySelector('video');
+        if (video) video.pause();
+    }
+
+    function navigateLightbox(direction) {
+        currentIndex = (currentIndex + direction + mediaItems.length) % mediaItems.length;
+        openLightbox(mediaItems[currentIndex], currentIndex);
+    }
+
+    // Event listeners
+    mediaGrid.addEventListener('click', (e) => {
+        const mediaItem = e.target.closest('.media-item');
+        if (!mediaItem) return;
+
+        mediaItems = Array.from(document.querySelectorAll('.media-item:not([style*="display: none"])'));
+        const index = mediaItems.indexOf(mediaItem);
+        openLightbox(mediaItem, index);
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', () => navigateLightbox(-1));
+    nextBtn.addEventListener('click', () => navigateLightbox(1));
+
+    // Close lightbox with escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+    });
+
+    // Play button functionality for videos
+    document.querySelectorAll('.play-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const video = e.target.closest('.media-item').querySelector('video');
+            openLightbox(e.target.closest('.media-item'), 
+                Array.from(document.querySelectorAll('.media-item')).indexOf(e.target.closest('.media-item')));
+            video.play();
+        });
+    });
+});
+</script>

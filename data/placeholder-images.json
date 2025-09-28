@@ -1,0 +1,42 @@
+[
+  {
+    "name": "first-date.jpg",
+    "url": "https://source.unsplash.com/800x600/?romantic,couple,cafe",
+    "path": "/assets/images/gallery/first-date.jpg"
+  },
+  {
+    "name": "beach-sunset.jpg",
+    "url": "https://source.unsplash.com/800x600/?beach,sunset,couple",
+    "path": "/assets/images/gallery/beach-sunset.jpg"
+  },
+  {
+    "name": "movie-night.jpg",
+    "url": "https://source.unsplash.com/800x600/?movie,night,cozy",
+    "path": "/assets/images/gallery/movie-night.jpg"
+  },
+  {
+    "name": "cooking.jpg",
+    "url": "https://source.unsplash.com/800x600/?cooking,kitchen,couple",
+    "path": "/assets/images/gallery/cooking.jpg"
+  },
+  {
+    "name": "picnic.jpg",
+    "url": "https://source.unsplash.com/800x600/?picnic,park,spring",
+    "path": "/assets/images/gallery/picnic.jpg"
+  },
+  {
+    "name": "birthday-thumb.jpg",
+    "url": "https://source.unsplash.com/800x600/?birthday,celebration",
+    "path": "/assets/images/gallery/birthday-thumb.jpg"
+  },
+  {
+    "name": "dance-thumb.jpg",
+    "url": "https://source.unsplash.com/800x600/?dance,rain,couple",
+    "path": "/assets/images/gallery/dance-thumb.jpg"
+  },
+  {
+    "name": "travel-thumb.jpg",
+    "url": "https://source.unsplash.com/800x600/?travel,adventure",
+    "path": "/assets/images/gallery/travel-thumb.jpg"
+  }
+]
